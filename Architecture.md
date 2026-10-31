@@ -1,5 +1,3 @@
-# FriendlyFire Architecture
-
 This page explains how FriendlyFire works: what a player does from their first visit to the final podium, what each service is responsible for and how it works inside, and why the system is built this way (the **Architecture Decision Records** at the end).
 
 Read it once before your first story. Use it as a reference whenever you need to know where something happens.
