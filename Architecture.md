@@ -305,7 +305,7 @@ stateDiagram-v2
 
 1. When a WebSocket closes, the Gateway's `SessionEventsListener` calls `RoomService.ReportDisconnected`.
 2. The frontend reconnects with backoff (getting a fresh token first), calls `POST /api/rooms/{code}/join` again and resubscribes. Because every event carries the full snapshot, nothing is lost.
-3. **One live connection per player:** a second tab or device is refused (`ALREADY_CONNECTED`) while the first is alive. A connection that has missed pings for 10 seconds counts as dead and is replaced ([ADR-017](#adr-017-one-live-websocket-per-player)).
+3. **One live connection per player, and the newest wins:** opening the room in a second tab or device takes over, and the old connection is closed with `ALREADY_CONNECTED`. Taking over isn't reported as a drop ([ADR-017](#adr-017-one-live-websocket-per-player)).
 4. **The question is never interrupted.** A disconnected player simply doesn't answer it (0 points). The vote happens **between questions**, after the reveal.
 5. **Pauses:** each pause lasts **1 minute**, and pauses can add up to **3 minutes** in total per quiz. If the player comes back during a pause, the quiz continues with the next question. If the minute ends and they're still gone, the room **votes again**. Once 3 minutes of pauses have been used, the vote only offers Continue or End.
 6. **Votes:** most votes wins. On a tie, the room pauses if pause time is left, otherwise it continues without the player. **Continue** marks the player `SITTING_OUT` (they can still come back). **End quiz** finalizes with the scores so far. If fewer than 2 connected players remain, the quiz ends.
@@ -411,7 +411,7 @@ This section is the reference for working **inside** a service. Each subsection 
 
 **Reconnecting**
 1. On a dropped connection, show "Reconnecting…", get a fresh token, and reconnect with backoff (1, 2, 4… seconds, capped).
-2. If refused with `ALREADY_CONNECTED`, show "FriendlyFire is open in another tab or device" and stop retrying.
+2. If closed with `ALREADY_CONNECTED` (the room was opened somewhere else), show "You're playing in another tab or on another device" with **Play here** (which reconnects and takes over), and stop retrying. If closed with `ACCOUNT_DELETED`, offer to sign out.
 3. After reconnecting, rejoin the room and resubscribe; the new `SNAPSHOT` puts the screen back where the quiz is.
 
 #### Rules
@@ -491,7 +491,7 @@ These are the endpoints the **frontend** calls. The Gateway handles each one by 
 | `health/DeepHealthController` | `GET /api/health/deep`: the dependency tree. `GET /api/health` is Actuator's simple health group (forwarded by `config/WebConfig`) |
 | `web/ErrorHandling` | `@ControllerAdvice` mapping gRPC status → HTTP status and the standard error JSON |
 | `config/WebSocketConfig` | STOMP endpoint `/ws`, allowed origin, broker prefixes (`/topic`, `/queue`, `/app`, `/user`), heartbeats, message size limit |
-| `realtime/ConnectInterceptor` | Checks the token on `CONNECT`, attaches `user_id`, enforces one live connection per player, checks room membership on `SUBSCRIBE` and `SEND` |
+| `realtime/ConnectInterceptor` | Checks the token on `CONNECT`, attaches `user_id`, keeps one live connection per player (the newest wins), checks room membership on `SUBSCRIBE` and `SEND` |
 | `realtime/RoomSocketController` | One handler per `/app/room/{code}/*` destination → the matching `RoomService` RPC |
 | `realtime/RoomEventRelay` | One `StreamRoomEvents` per room with players connected here; forwards events to `/topic/room/{code}`; reopens after a room-service restart |
 | `realtime/SessionEventsListener` | On disconnect: `ReportDisconnected`; frees the player's connection slot |
@@ -508,7 +508,7 @@ These are the endpoints the **frontend** calls. The Gateway handles each one by 
 5. The Protobuf snapshot is converted to camelCase JSON and returned as `201`. Any gRPC error goes through `ErrorHandling`.
 
 **A WebSocket session**
-1. `CONNECT` with the token → `ConnectInterceptor` validates it and attaches `user_id`. If the player already has a live connection, it's refused with `ALREADY_CONNECTED` (unless the old one has missed pings for 10 seconds, in which case the old one is closed).
+1. `CONNECT` with the token → `ConnectInterceptor` validates it and attaches `user_id`. If the player already has a live connection, that one is closed with `ALREADY_CONNECTED` and the new one takes over. The token isn't checked again while the connection lasts ([ADR-022](#adr-022-staying-signed-in)).
 2. `SUBSCRIBE /topic/room/{code}` → membership is checked with Room; `RoomEventRelay` opens the room's event stream if this Gateway doesn't have one yet.
 3. `SEND /app/room/{code}/answer` → `RoomSocketController` calls `SubmitAnswer` with the session's `user_id` (never one from the body); errors go to `/user/queue/errors`.
 4. Socket closes → `SessionEventsListener` calls `ReportDisconnected`; when the last player of a room disconnects from this Gateway, the relay closes that room's stream.
@@ -1523,7 +1523,7 @@ An **ADR** records one important decision: the situation, what was decided, and 
 | [019](#adr-019-terraform-on-aws-deployed-late-torn-down-when-idle) | Terraform on AWS, deployed late, torn down when idle | Accepted |
 | [020](#adr-020-one-reviewer-squash-merges-one-required-check) | One reviewer, squash merges, one required check | Accepted |
 | [021](#adr-021-invite-only-live-site-before-riot-approval) | Invite-only live site before Riot approval | Accepted |
-| [022](#adr-022-staying-signed-in) | Staying signed in | Proposed |
+| [022](#adr-022-staying-signed-in) | Staying signed in | Accepted |
 | [023](#adr-023-no-load-balancer-yet) | No load balancer yet | Accepted |
 | [024](#adr-024-free-personalized-trivia-no-ads) | Free personalized trivia, no ads | Accepted |
 | [025](#adr-025-rooms-are-stored-in-postgres) | Rooms are stored in Postgres | Accepted |
@@ -1641,8 +1641,8 @@ An **ADR** records one important decision: the situation, what was decided, and 
 ### ADR-017: One live WebSocket per player
 
 - **Status:** Accepted · October 2026
-- **Decision:** a player may have one live connection. A second tab or device is refused (`ALREADY_CONNECTED`) unless the existing connection has missed pings for 10 seconds, in which case it is replaced.
-- **Consequences:** no confusing double sessions or duplicate answers. The 10-second rule keeps phones and reconnects from being locked out.
+- **Decision:** a player may have one live connection, and the newest wins: a new connection replaces the old one, which is closed with `ALREADY_CONNECTED`. *(Changed November 2026. It used to refuse the new connection unless the old one had missed pings for 10 seconds, which could lock a phone out after a network change.)*
+- **Consequences:** no confusing double sessions or duplicate answers, and a phone that changed networks or a half-open socket can never lock a player out. The replaced tab says where the game went and offers **Play here** to take it back.
 
 ### ADR-018: Docker Compose and mise for local development
 
@@ -1670,9 +1670,9 @@ An **ADR** records one important decision: the situation, what was decided, and 
 
 ### ADR-022: Staying signed in
 
-- **Status:** Proposed · October 2026
-- **Decision (proposed):** the Auth0 Next.js SDK keeps tokens in an encrypted `HttpOnly` cookie. Access tokens last 1 hour and are refreshed silently with refresh tokens (rotation on). Refresh tokens and the app session last 7 days idle, 30 days at most. The WebSocket token is checked when connecting; **open connections continue past token expiry**, and reconnecting needs a fresh token.
-- **Consequences:** players who play weekly stay signed in for a month. Not closing live connections avoids kicking players out mid-quiz. **Note:** the backlog's FF-104 currently closes connections when their token expires; accepting this ADR changes that story.
+- **Status:** Accepted · November 2026
+- **Decision:** the Auth0 Next.js SDK keeps tokens in an encrypted `HttpOnly` cookie. Access tokens last 1 hour and are refreshed silently with refresh tokens (rotation on). Refresh tokens and the app session last 7 days idle, 30 days at most. The WebSocket token is checked when connecting; **open connections continue past token expiry**, and reconnecting needs a fresh token.
+- **Consequences:** players who play weekly stay signed in for a month. Not closing live connections avoids kicking players out mid-quiz. REST calls still check the token every time, so a stale connection can only keep playing in rooms the player was already in; deleting the account closes it (`ACCOUNT_DELETED`).
 
 ### ADR-023: No load balancer yet
 

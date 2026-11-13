@@ -265,13 +265,15 @@ Stories per sprint in priority order. ✂️ = cut line, 👤 = project manager 
 - Create an application for the frontend (callback and logout URLs on http://localhost:3000) and an API for the Gateway (an audience such as https://api.friendlyfire.dev).
 - Add every Auth0 setting to .env.example with empty values, and share the real values in the team password manager.
 - Give both project managers admin access to the tenant.
-- Require email verification for email/password sign-up, and include email_verified in the access token.
+- Require email verification for email/password sign-up.
+- Install the post-login Action from infra/auth0/post-login-action.js: it adds the email, email_verified, name and roles to access tokens for the Gateway. Create an "admin" role for the project managers (FF-602).
 
 **Done when**
 
 - Every developer can sign in to the dev tenant with Google.
 - .env.example lists every Auth0 setting, and no secret is in Git.
 - An unverified email/password account can't use the app until it verifies.
+- After signing in, GET /api/me answers 200 (403 EMAIL_NOT_VERIFIED for a verified account means the Action isn't running).
 
 **Blocks:** [FF-102](#ff-102-sign-in-on-the-frontend), [FF-103](#ff-103-check-sign-in-on-every-gateway-request)
 
@@ -305,7 +307,7 @@ Stories per sprint in priority order. ✂️ = cut line, 👤 = project manager 
 - Add springdoc-openapi to the Gateway so /api/docs shows every REST endpoint with its request and response bodies, even while they still return 501.
 - TypeScript types for every STOMP message: the room snapshot and events on /topic/room/{code}, errors on /user/queue/errors, and the bodies sent to /app/room/{code}/*.
 - Put the types in frontend/src/lib/api-types.ts and the JSON field names in docs/realtime-messages.md (camelCase, matching the room contract).
-- Generate the REST types from the OpenAPI docs with openapi-typescript; CI fails if the generated file is out of date.
+- Generating the REST types from the OpenAPI docs (openapi-typescript, with a CI check) moved to the backlog, after the demo; until then api-types.ts is kept in step by hand.
 
 **Done when**
 
@@ -422,16 +424,15 @@ Stories per sprint in priority order. ✂️ = cut line, 👤 = project manager 
 
 - Check the Auth0 token sent in the STOMP CONNECT frame (a ChannelInterceptor) and refuse the connection without a valid one.
 - Attach the user_id to the WebSocket session so handlers always read it from the session, never from message bodies.
-- When a token expires, close the connection with a clear error; the frontend reconnects with a fresh token.
-- One live WebSocket per player: if the player already has a live connection, refuse the new one with an ALREADY_CONNECTED error. If the old connection has missed pings for more than 10 seconds, treat it as dead: close it and accept the new one (so phones and reconnects aren't locked out).
+- The token is checked on CONNECT only: a live connection stays open after the token expires (ADR-022).
+- One live WebSocket per player, and the newest wins (ADR-017): a new connection replaces the old one, which is closed with an ALREADY_CONNECTED error. Replacing a connection isn't reported to the room as a drop.
 - Outside production, a connection without a token is allowed but may only send to /app/ping and receive its pong on /user/queue/pong. Subscribing or sending to any room destination always needs sign-in. In production every connection needs a token.
 
 **Done when**
 
 - Connecting without a token fails; connecting with a valid token works.
 - A handler reads the user from the session (test).
-- A second tab is refused while the first is live (test).
-- A new connection is accepted once the old one has missed pings for 10 seconds (test).
+- A second tab takes over and the first is closed with ALREADY_CONNECTED (test).
 - Outside production, a connection without a token can ping, but subscribing to /topic/room/{code} is refused (test).
 
 **Depends on:** [FF-103 Check sign-in on every Gateway request](#ff-103-check-sign-in-on-every-gateway-request)
@@ -560,7 +561,7 @@ Stories per sprint in priority order. ✂️ = cut line, 👤 = project manager 
 
 - UnlinkRiot: delete the link, then MatchDataService.DeletePlayerData.
 - DeleteAccount: DeletePlayerData, then delete the link and the user.
-- DELETE /api/link/riot and DELETE /api/me: 204 when done.
+- DELETE /api/link/riot and DELETE /api/me: 204 when done. DELETE /api/me also closes the player's live WebSocket with ACCOUNT_DELETED (another tab or device), because tokens are only checked when a socket connects (ADR-022).
 
 **Done when**
 
@@ -1119,7 +1120,7 @@ Stories per sprint in priority order. ✂️ = cut line, 👤 = project manager 
 - Reconnect STOMP automatically with backoff, refreshing the access token first.
 - After reconnecting or refreshing, rejoin the room (POST /api/rooms/{code}/join) and resubscribe.
 - Show a "Reconnecting…" banner while disconnected.
-- If the connection is refused with ALREADY_CONNECTED, show "FriendlyFire is open in another tab or device" instead of retrying.
+- If the connection is closed with ALREADY_CONNECTED (the room was opened somewhere else), show "You're playing in another tab or on another device" with Play here, instead of retrying.
 
 **Done when**
 
