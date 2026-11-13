@@ -18,12 +18,11 @@ Classes and modules that simply haven't been written yet (`SecurityConfig`, `Fre
 | Account's sync status | An Account RPC (FF-202) returning `SYNCED` / `SYNCING` + estimate / `NOT_SYNCED` / `NOT_LINKED` / `FAILED`; `GET /api/link/riot/status` calls it | No such RPC; the Gateway's status endpoint calls Match Data | [ADR-010](#adr-010-account-owns-sync-status) |
 | Match Data's contract | Full-replace syncs; every participant stored; comparison numbers; estimate and queue position in `GetSyncStatus`; called by Account and Quiz Engine only | `match_data_service.proto`: incremental syncs, linked players only, no estimate; Room and the Gateway listed as callers | [ADR-009](#adr-009-full-replace-syncs-with-24-hour-freshness), [ADR-011](#adr-011-what-match-data-stores-and-shows) |
 | Quiz Engine's contract | `GenerateQuiz(…, avoid_keys)`; each question has a `key` | Neither field exists | [2.6](#26-starting-the-quiz) |
+| Fields the screens show | `RoomSnapshot.end_reason` and `fastest_answer`; `QuizSummary.host_display_name` and `seconds_per_question`; a 3-second get-ready before every question and a 10-second reveal | None of these fields; FF-417 has the countdown only before the first question and a 5-second reveal | [FF-518](Backlog#ff-518-contract-fields-the-finished-screens-need) |
 | Account deletion | `RoomService.RemovePlayer` and `ScoringService.AnonymizePlayer`; Account calls Scoring (client and health check) | Neither RPC exists; Account has no Scoring client | [ADR-027](#adr-027-deleted-accounts-become-deleted-player) |
 | Riot link callback | The frontend page `/link/riot/callback`, then `POST /api/link/riot/complete` | `GET /api/link/riot/callback` on the Gateway; the proto's `redirect_uri` example points there | [ADR-007](#adr-007-riot-sign-on-only-links-accounts) |
 | Gateway dependencies | account, room, scoring | Also match-data (client and health check) | [ADR-010](#adr-010-account-owns-sync-status) |
-| Status page | `/status` | `/` (the README and the e2e smoke test use it) | [3.1](#31-frontend-nextjs) |
 | Mock RSO | A page listing test players from a gitignored file | The stub redirects straight back with one test player from env vars | [3.8](#38-mock-rso-service-go) |
-| Realtime docs | `docs/realtime-messages.md` | Doesn't exist | [4.2](#42-realtime-messaging) |
 | Startup rule | `restart: unless-stopped`; migrations wait about a minute for Postgres | FF-002, in review | [4.4](#44-health-checks) |
 | `breaking-change` label | Skips `buf breaking` | In review (the stub-setup PR) | [4.1](#41-contracts-and-generated-code) |
 | Code owners | Saswat owns every path | `CODEOWNERS` covers only `/proto/` and `/gen/`; it needs a `* @SaswatM-62` line | [ADR-020](#adr-020-one-reviewer-squash-merges-one-required-check) |

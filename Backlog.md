@@ -2,7 +2,7 @@
 
 All features and stories for FriendlyFire, generated from the backlog JSON (version 2026-10-26). The **GitHub Project board is the source of truth** for status and assignees; this page is the reference for what each story means. Each story's title matches its GitHub issue (e.g. *FF-503 Home page*).
 
-**7 features · 90 stories** · Sprint 1 starts Oct 26; the demo is the day after Sprint 4 ends.
+**7 features · 97 stories** · Sprint 1 starts Oct 26; the demo is the day after Sprint 4 ends.
 
 ## Contents
 
@@ -43,22 +43,22 @@ All features and stories for FriendlyFire, generated from the backlog JSON (vers
 |---|---|---:|---:|---|
 | [Sprint 1](#sprint-1) | Oct 26 – Nov 1 | 26 | 86 | Foundations every feature builds on: sign-in, the admin role, the mock RSO, migrations, the updated contracts, fetching and storing matches (plus offline mode), room state, the question engine and the frontend shell, and buying the domain. |
 | [Sprint 2](#sprint-2) | Nov 2 – Nov 8 | 25 | 94 | The core loop works without polish: link a Riot account, sync, create and join a room, leave, kick and settings, dropped connections, locked-down room channels, the first 40 questions, and a full quiz from start to final scores. |
-| [Sprint 3](#sprint-3) | Nov 9 – Nov 15 | 24 | 96 | Every feature is finished in the browser: lobby, question, reveal, podium, vote, profile and history screens, readiness tags, reconnect, network bar, sound, the polish pass, security basics, legal pages, the last 40 questions, and the full-quiz end-to-end test. Also the Terraform bootstrap, so Sprint 4 can deploy. Feature freeze at the end of this sprint. |
-| [Sprint 4](#sprint-4) | Nov 16 – Nov 22 | 8 | 32 | Deploy and rehearse only: network and database, servers and HTTPS, frontend hosting, tear down and rebuild, bug bash and fixes, demo rehearsal. |
-| [Backlog (after the demo)](#backlog-after-the-demo) | After the demo | 7 | 26 | Work for the Riot production key, after launch, and practice bots. |
+| [Sprint 3](#sprint-3) | Nov 9 – Nov 15 | 25 | 100 | Every feature is finished in the browser: lobby, question, reveal, podium, vote, profile and history screens, readiness tags, reconnect, network bar, sound, the polish pass, security basics, legal pages, the last 40 questions, and the full-quiz end-to-end test. Also the Terraform bootstrap, so Sprint 4 can deploy. Feature freeze at the end of this sprint. |
+| [Sprint 4](#sprint-4) | Nov 16 – Nov 22 | 11 | 46 | Deploy and rehearse: network and database, servers and HTTPS, frontend hosting, tear down and rebuild, bug bash and fixes, demo rehearsal, and connecting the finished screens to the real servers (FF-515 to FF-517). |
+| [Backlog (after the demo)](#backlog-after-the-demo) | After the demo | 10 | 40 | Work for the Riot production key, after launch, and practice bots. |
 
-> **Capacity.** 8 developers at about 6 hours a week, some up to 10; 2 project managers: about 55–65 developer hours a week. Sprints 1–3 plan about 276 developer hours (86, 94 and 96) against an estimated 55–65 a week, so every sprint is over capacity. Work in priority order. If a sprint overruns, the cut-line stories (FF-311, FF-410, FF-411, FF-511, FF-512, FF-514) are the first to drop or move: P3 polish may spill into Sprint 4 next to deployment, the rest goes to the backlog. Everything else is feature-frozen at the end of Sprint 3.
+> **Capacity.** 8 developers at about 6 hours a week, some up to 10; 2 project managers: about 55–65 developer hours a week. Sprints 1–3 plan about 280 developer hours (86, 94 and 100) against an estimated 55–65 a week, so every sprint is over capacity. Work in priority order. If a sprint overruns, the cut-line stories (FF-311, FF-410, FF-411, FF-511, FF-512, FF-514) are the first to drop or move: P3 polish may spill into Sprint 4 next to deployment, the rest goes to the backlog. Everything else is feature-frozen at the end of Sprint 3.
 
 ## Features
 
 | Feature | Goal | Stories | Dev hours |
 |---|---|---:|---:|
-| [F0 Setup](#f0-setup) | Shared pieces every feature needs before real work starts: the mock Riot Sign-On, the database and migrations, the Auth0 tenant, and consenting test players. | 7 | 18 |
+| [F0 Setup](#f0-setup) | Shared pieces every feature needs before real work starts: the mock Riot Sign-On, the database and migrations, the Auth0 tenant, and consenting test players. | 8 | 20 |
 | [F1 Accounts & Riot linking](#f1-accounts--riot-linking) | Players can sign in, link their Riot account through Riot Sign-On (the mock until Riot approves us), and manage their account. | 10 | 38 |
 | [F2 Match data](#f2-match-data) | Each linked player's last 30 days of matches are fetched, stored and kept fresh (under 24 hours old), within HenrikDev's rate limit. | 10 | 50 |
-| [F3 Rooms & lobby](#f3-rooms--lobby) | Players can create and join rooms with a code, see each other live, see who is ready, and recover from dropped connections. | 12 | 46 |
+| [F3 Rooms & lobby](#f3-rooms--lobby) | Players can create and join rooms with a code, see each other live, see who is ready, and recover from dropped connections. | 13 | 54 |
 | [F4 The quiz](#f4-the-quiz) | A room can play a full quiz: questions built from players' stats, timed answers, scoring, reveals, votes after disconnects, and history. | 19 | 62 |
-| [F5 Game experience](#f5-game-experience) | The app looks and feels like a party game on desktop and phone: dark theme, clear screens for every phase, animations and sound. | 14 | 56 |
+| [F5 Game experience](#f5-game-experience) | The app looks and feels like a party game on desktop and phone: dark theme, clear screens for every phase, animations and sound. | 19 | 78 |
 | [F6 Launch](#f6-launch) | The app is secure, tested end to end, deployed on AWS with HTTPS, and ready for the Nov 23 demo and the Riot production key application. | 18 | 64 |
 
 ## Sprint plan
@@ -122,7 +122,7 @@ Stories per sprint in priority order. ✂️ = cut line, 👤 = project manager 
 | [FF-416 Start a quiz](#ff-416-start-a-quiz) | F4 | M | P1 | [FF-303](#ff-303-create-and-join-rooms), [FF-403](#ff-403-generate-a-whole-quiz-in-one-call), [FF-414](#ff-414-score-a-quiz-while-it-runs) |
 | [FF-417 Run the quiz from countdown to final standings](#ff-417-run-the-quiz-from-countdown-to-final-standings) | F4 | L | P1 | [FF-301](#ff-301-room-state-and-room-codes), [FF-302](#ff-302-stream-live-room-events), [FF-414](#ff-414-score-a-quiz-while-it-runs) |
 | [FF-418 Answer questions](#ff-418-answer-questions) | F4 | M | P1 | [FF-417](#ff-417-run-the-quiz-from-countdown-to-final-standings) |
-| [FF-503 Home page](#ff-503-home-page) | F5 | M | P1 | [FF-102](#ff-102-sign-in-on-the-frontend), [FF-303](#ff-303-create-and-join-rooms), [FF-502](#ff-502-frontend-foundation) |
+| [FF-503 Home page](#ff-503-home-page) | F5 | M | P1 | [FF-102](#ff-102-sign-in-on-the-frontend), [FF-502](#ff-502-frontend-foundation), [FF-513](#ff-513-fake-backend-for-building-screens) |
 | [FF-513 Fake backend for building screens](#ff-513-fake-backend-for-building-screens) | F5 | M | P1 | [FF-005](#ff-005-gateway-api-reference-for-the-frontend), [FF-502](#ff-502-frontend-foundation) |
 | [FF-305 Lock down room channels](#ff-305-lock-down-room-channels) | F3 | M | P2 | [FF-104](#ff-104-check-sign-in-on-websocket-connections), [FF-303](#ff-303-create-and-join-rooms) |
 | [FF-306 Leave, kick and change settings](#ff-306-leave-kick-and-change-settings) | F3 | M | P2 | [FF-303](#ff-303-create-and-join-rooms), [FF-304](#ff-304-forward-room-events-to-browsers) |
@@ -132,7 +132,7 @@ Stories per sprint in priority order. ✂️ = cut line, 👤 = project manager 
 
 ### Sprint 3
 
-*Nov 9 – Nov 15 · 24 stories · 96 dev hours.* Every feature is finished in the browser: lobby, question, reveal, podium, vote, profile and history screens, readiness tags, reconnect, network bar, sound, the polish pass, security basics, legal pages, the last 40 questions, and the full-quiz end-to-end test. Also the Terraform bootstrap, so Sprint 4 can deploy. Feature freeze at the end of this sprint.
+*Nov 9 – Nov 15 · 25 stories · 100 dev hours.* Every feature is finished in the browser: lobby, question, reveal, podium, vote, profile and history screens, readiness tags, reconnect, network bar, sound, the polish pass, security basics, legal pages, the last 40 questions, and the full-quiz end-to-end test. Also the Terraform bootstrap, so Sprint 4 can deploy. Feature freeze at the end of this sprint.
 
 | Story | Feature | Size | Priority | Depends on |
 |---|---|:-:|:-:|---|
@@ -141,21 +141,22 @@ Stories per sprint in priority order. ✂️ = cut line, 👤 = project manager 
 | [FF-409 Question pack 6: add at least 10 questions](#ff-409-question-pack-6-add-at-least-10-questions) | F4 | S | P1 | [FF-401](#ff-401-set-up-the-question-bank-google-doc), [FF-402](#ff-402-build-the-question-engine) |
 | [FF-410 Question pack 7: add at least 10 questions](#ff-410-question-pack-7-add-at-least-10-questions) ✂️ | F4 | S | P1 | [FF-401](#ff-401-set-up-the-question-bank-google-doc), [FF-402](#ff-402-build-the-question-engine) |
 | [FF-411 Question pack 8: add at least 10 questions](#ff-411-question-pack-8-add-at-least-10-questions) ✂️ | F4 | S | P1 | [FF-401](#ff-401-set-up-the-question-bank-google-doc), [FF-402](#ff-402-build-the-question-engine) |
-| [FF-505 Lobby screen](#ff-505-lobby-screen) | F5 | L | P1 | [FF-304](#ff-304-forward-room-events-to-browsers), [FF-306](#ff-306-leave-kick-and-change-settings), [FF-503](#ff-503-home-page), [FF-513](#ff-513-fake-backend-for-building-screens) |
-| [FF-506 Question screen](#ff-506-question-screen) | F5 | L | P1 | [FF-418](#ff-418-answer-questions), [FF-513](#ff-513-fake-backend-for-building-screens) |
+| [FF-505 Lobby screen](#ff-505-lobby-screen) | F5 | L | P1 | [FF-503](#ff-503-home-page), [FF-513](#ff-513-fake-backend-for-building-screens) |
+| [FF-506 Question screen](#ff-506-question-screen) | F5 | L | P1 | [FF-513](#ff-513-fake-backend-for-building-screens) |
 | [FF-507 Reveal and scoreboard](#ff-507-reveal-and-scoreboard) | F5 | M | P1 | [FF-513](#ff-513-fake-backend-for-building-screens) |
 | [FF-508 Final standings and play again](#ff-508-final-standings-and-play-again) | F5 | M | P1 | [FF-513](#ff-513-fake-backend-for-building-screens) |
 | [FF-603 End-to-end test of a full quiz](#ff-603-end-to-end-test-of-a-full-quiz) | F6 | L | P1 | [FF-210](#ff-210-offline-match-data-from-saved-responses), [FF-416](#ff-416-start-a-quiz), [FF-417](#ff-417-run-the-quiz-from-countdown-to-final-standings), [FF-418](#ff-418-answer-questions), [FF-505](#ff-505-lobby-screen), [FF-506](#ff-506-question-screen) |
 | [FF-605 Terraform bootstrap](#ff-605-terraform-bootstrap) | F6 | M | P1 | [FF-604](#ff-604-buy-the-domain) |
 | [FF-610 Terms, Privacy Policy and the Riot notice](#ff-610-terms-privacy-policy-and-the-riot-notice) | F6 | M | P1 | [FF-502](#ff-502-frontend-foundation) |
-| [FF-111 Unlink Riot and delete your account](#ff-111-unlink-riot-and-delete-your-account) | F1 | M | P2 | [FF-110](#ff-110-finish-linking-a-riot-account), [FF-209](#ff-209-serve-match-data-over-grpc) |
-| [FF-309 Reconnect automatically in the browser](#ff-309-reconnect-automatically-in-the-browser) | F3 | M | P2 | [FF-308](#ff-308-handle-dropped-connections-on-the-server), [FF-502](#ff-502-frontend-foundation) |
+| [FF-518 Contract fields the finished screens need](#ff-518-contract-fields-the-finished-screens-need) | F5 | M | P1 | — |
+| [FF-111 Unlink Riot and delete your account](#ff-111-unlink-riot-and-delete-your-account) | F1 | M | P2 | [FF-110](#ff-110-finish-linking-a-riot-account), [FF-209](#ff-209-serve-match-data-over-grpc), [FF-202](#ff-202-update-contracts-for-24-hour-freshness-and-sync-status-in-account) |
+| [FF-309 Reconnect automatically in the browser](#ff-309-reconnect-automatically-in-the-browser) | F3 | M | P2 | [FF-502](#ff-502-frontend-foundation), [FF-513](#ff-513-fake-backend-for-building-screens) |
 | [FF-310 Network bar and everyone's connection quality](#ff-310-network-bar-and-everyones-connection-quality) | F3 | M | P2 | [FF-304](#ff-304-forward-room-events-to-browsers), [FF-502](#ff-502-frontend-foundation) |
 | [FF-415 Quiz history on the server](#ff-415-quiz-history-on-the-server) | F4 | M | P2 | [FF-414](#ff-414-score-a-quiz-while-it-runs) |
 | [FF-419 Vote to continue after a disconnect](#ff-419-vote-to-continue-after-a-disconnect) | F4 | M | P2 | [FF-308](#ff-308-handle-dropped-connections-on-the-server), [FF-417](#ff-417-run-the-quiz-from-countdown-to-final-standings) |
-| [FF-504 Profile page](#ff-504-profile-page) | F5 | M | P2 | [FF-106](#ff-106-change-your-display-name), [FF-110](#ff-110-finish-linking-a-riot-account), [FF-111](#ff-111-unlink-riot-and-delete-your-account), [FF-112](#ff-112-check-match-data-freshness-at-sign-in) |
-| [FF-509 Vote screen](#ff-509-vote-screen) | F5 | S | P2 | [FF-419](#ff-419-vote-to-continue-after-a-disconnect), [FF-513](#ff-513-fake-backend-for-building-screens) |
-| [FF-510 History page](#ff-510-history-page) | F5 | M | P2 | [FF-415](#ff-415-quiz-history-on-the-server) |
+| [FF-504 Profile page](#ff-504-profile-page) | F5 | M | P2 | [FF-513](#ff-513-fake-backend-for-building-screens) |
+| [FF-509 Vote screen](#ff-509-vote-screen) | F5 | S | P2 | [FF-513](#ff-513-fake-backend-for-building-screens) |
+| [FF-510 History page](#ff-510-history-page) | F5 | M | P2 | [FF-513](#ff-513-fake-backend-for-building-screens) |
 | [FF-601 Security basics](#ff-601-security-basics) | F6 | M | P2 | [FF-303](#ff-303-create-and-join-rooms), [FF-110](#ff-110-finish-linking-a-riot-account) |
 | [FF-511 Sound effects](#ff-511-sound-effects) ✂️ | F5 | M | P3 | [FF-506](#ff-506-question-screen), [FF-507](#ff-507-reveal-and-scoreboard), [FF-508](#ff-508-final-standings-and-play-again) |
 | [FF-512 Phone, accessibility and polish pass](#ff-512-phone-accessibility-and-polish-pass) ✂️ | F5 | M | P3 | [FF-501](#ff-501-design-the-look-with-claude-design), [FF-505](#ff-505-lobby-screen), [FF-506](#ff-506-question-screen), [FF-507](#ff-507-reveal-and-scoreboard), [FF-508](#ff-508-final-standings-and-play-again), [FF-510](#ff-510-history-page) |
@@ -163,7 +164,7 @@ Stories per sprint in priority order. ✂️ = cut line, 👤 = project manager 
 
 ### Sprint 4
 
-*Nov 16 – Nov 22 · 8 stories · 32 dev hours.* Deploy and rehearse only: network and database, servers and HTTPS, frontend hosting, tear down and rebuild, bug bash and fixes, demo rehearsal.
+*Nov 16 – Nov 22 · 11 stories · 46 dev hours.* Deploy and rehearse: network and database, servers and HTTPS, frontend hosting, tear down and rebuild, bug bash and fixes, demo rehearsal, and connecting the finished screens to the real servers (FF-515 to FF-517).
 
 | Story | Feature | Size | Priority | Depends on |
 |---|---|:-:|:-:|---|
@@ -174,11 +175,14 @@ Stories per sprint in priority order. ✂️ = cut line, 👤 = project manager 
 | [FF-612 Demo script and rehearsal](#ff-612-demo-script-and-rehearsal) 👤 | F6 | S | P1 | — |
 | [FF-618 Invite-only live site until Riot approves us](#ff-618-invite-only-live-site-until-riot-approves-us) | F6 | S | P1 | [FF-103](#ff-103-check-sign-in-on-every-gateway-request), [FF-602](#ff-602-admin-role-and-a-private-status-page) |
 | [FF-619 Production logs and alerts](#ff-619-production-logs-and-alerts) | F6 | S | P1 | [FF-607](#ff-607-terraform-servers-deploys-and-https) |
+| [FF-515 Connect home and profile to the real Gateway](#ff-515-connect-home-and-profile-to-the-real-gateway) | F5 | M | P1 | [FF-102](#ff-102-sign-in-on-the-frontend), [FF-103](#ff-103-check-sign-in-on-every-gateway-request), [FF-105](#ff-105-create-users-on-their-first-sign-in), [FF-106](#ff-106-change-your-display-name), [FF-109](#ff-109-start-linking-a-riot-account), [FF-110](#ff-110-finish-linking-a-riot-account), [FF-111](#ff-111-unlink-riot-and-delete-your-account), [FF-112](#ff-112-check-match-data-freshness-at-sign-in), [FF-303](#ff-303-create-and-join-rooms) |
+| [FF-516 Connect the room screens to the live room](#ff-516-connect-the-room-screens-to-the-live-room) | F5 | L | P1 | [FF-104](#ff-104-check-sign-in-on-websocket-connections), [FF-304](#ff-304-forward-room-events-to-browsers), [FF-306](#ff-306-leave-kick-and-change-settings), [FF-307](#ff-307-show-whos-ready-to-play), [FF-308](#ff-308-handle-dropped-connections-on-the-server), [FF-416](#ff-416-start-a-quiz), [FF-417](#ff-417-run-the-quiz-from-countdown-to-final-standings), [FF-418](#ff-418-answer-questions), [FF-419](#ff-419-vote-to-continue-after-a-disconnect), [FF-518](#ff-518-contract-fields-the-finished-screens-need) |
 | [FF-609 Tear down and rebuild](#ff-609-tear-down-and-rebuild) | F6 | M | P2 | [FF-607](#ff-607-terraform-servers-deploys-and-https), [FF-608](#ff-608-frontend-hosting-and-production-sign-in) |
+| [FF-517 Connect history to the real Gateway](#ff-517-connect-history-to-the-real-gateway) | F5 | S | P2 | [FF-415](#ff-415-quiz-history-on-the-server), [FF-518](#ff-518-contract-fields-the-finished-screens-need) |
 
 ### Backlog (after the demo)
 
-*7 stories · 26 dev hours.* Work for the Riot production key, after launch, and practice bots.
+*10 stories · 40 dev hours.* Work for the Riot production key, after launch, and practice bots.
 
 | Story | Feature | Size | Priority | Depends on |
 |---|---|:-:|:-:|---|
@@ -186,9 +190,12 @@ Stories per sprint in priority order. ✂️ = cut line, 👤 = project manager 
 | [FF-613 Apply for Riot's production API key](#ff-613-apply-for-riots-production-api-key) 👤 | F6 | M | P2 | [FF-607](#ff-607-terraform-servers-deploys-and-https), [FF-610](#ff-610-terms-privacy-policy-and-the-riot-notice) |
 | [FF-614 Real Riot Sign-On client](#ff-614-real-riot-sign-on-client) | F1 | M | P2 | [FF-613](#ff-613-apply-for-riots-production-api-key) |
 | [FF-615 Match data from Riot's API](#ff-615-match-data-from-riots-api) | F2 | L | P2 | [FF-613](#ff-613-apply-for-riots-production-api-key) |
+| [FF-315 Room chat that lasts as long as the room](#ff-315-room-chat-that-lasts-as-long-as-the-room) | F3 | L | P2 | [FF-302](#ff-302-stream-live-room-events), [FF-303](#ff-303-create-and-join-rooms), [FF-304](#ff-304-forward-room-events-to-browsers) |
 | [FF-616 Admin tools](#ff-616-admin-tools) | F6 | M | P3 | [FF-602](#ff-602-admin-role-and-a-private-status-page) |
 | [FF-617 Usage numbers](#ff-617-usage-numbers) | F6 | S | P3 | — |
 | [FF-620 Load test with 30 simulated players](#ff-620-load-test-with-30-simulated-players) | F6 | M | P3 | [FF-607](#ff-607-terraform-servers-deploys-and-https) |
+| [FF-519 Save your look and use it in rooms](#ff-519-save-your-look-and-use-it-in-rooms) | F5 | M | P3 | [FF-105](#ff-105-create-users-on-their-first-sign-in), [FF-303](#ff-303-create-and-join-rooms), [FF-516](#ff-516-connect-the-room-screens-to-the-live-room) |
+| [FF-008 Generate the REST types from the Gateway's OpenAPI docs](#ff-008-generate-the-rest-types-from-the-gateways-openapi-docs) | F0 | S | P3 | [FF-005](#ff-005-gateway-api-reference-for-the-frontend) |
 
 ## Features and stories
 
@@ -196,7 +203,7 @@ Stories per sprint in priority order. ✂️ = cut line, 👤 = project manager 
 
 **Goal:** Shared pieces every feature needs before real work starts: the mock Riot Sign-On, the database and migrations, the Auth0 tenant, and consenting test players.
 
-*7 stories · 18 dev hours.*
+*8 stories · 20 dev hours.*
 
 #### FF-001 Mock Riot Sign-On API
 
@@ -307,14 +314,14 @@ Stories per sprint in priority order. ✂️ = cut line, 👤 = project manager 
 - Add springdoc-openapi to the Gateway so /api/docs shows every REST endpoint with its request and response bodies, even while they still return 501.
 - TypeScript types for every STOMP message: the room snapshot and events on /topic/room/{code}, errors on /user/queue/errors, and the bodies sent to /app/room/{code}/*.
 - Put the types in frontend/src/lib/api-types.ts and the JSON field names in docs/realtime-messages.md (camelCase, matching the room contract).
-- Generating the REST types from the OpenAPI docs (openapi-typescript, with a CI check) moved to the backlog, after the demo; until then api-types.ts is kept in step by hand.
+- Generating the REST types from the OpenAPI docs (openapi-typescript, with a CI check) moved to [FF-008](#ff-008-generate-the-rest-types-from-the-gateways-openapi-docs); until then api-types.ts is kept in step by hand.
 
 **Done when**
 
 - /api/docs lists every endpoint from the Gateway controllers.
 - The frontend compiles against the shared types.
 
-**Blocks:** [FF-513](#ff-513-fake-backend-for-building-screens)
+**Blocks:** [FF-008](#ff-008-generate-the-rest-types-from-the-gateways-openapi-docs), [FF-513](#ff-513-fake-backend-for-building-screens)
 
 #### FF-006 Consistent API errors and gRPC deadlines
 
@@ -351,6 +358,27 @@ Stories per sprint in priority order. ✂️ = cut line, 👤 = project manager 
 
 - A teammate who hasn't seen the code can say which service handles each step.
 
+#### FF-008 Generate the REST types from the Gateway's OpenAPI docs
+
+**Backlog** · Size **S** · **P3** · Owner: anyone · `gateway` `frontend` · [issue](https://github.com/SaswatM-62/friendlyfire/issues?q=is%3Aissue+%22FF-008%22+in%3Atitle)
+
+> As a frontend developer, I want the REST types generated from the Gateway's OpenAPI docs so that the frontend can't drift from the API.
+
+**What to build**
+
+- Write the Gateway's OpenAPI document to a file at build time (springdoc's Maven plugin, or `/api/docs/openapi.json` from a Gateway started in CI).
+- Generate the REST types from it with openapi-typescript into `frontend/src/lib/`, and use them in place of the hand-written REST types in `api-types.ts`. The STOMP message types stay hand-written (`docs/realtime-messages.md`).
+- CI fails when the generated file is out of date.
+
+**Done when**
+
+- Changing a Gateway response body without regenerating the types fails CI.
+- The frontend compiles against the generated types (`npm run typecheck`).
+
+**Depends on:** [FF-005 Gateway API reference for the frontend](#ff-005-gateway-api-reference-for-the-frontend)
+
+**Notes:** Split out of [FF-005](#ff-005-gateway-api-reference-for-the-frontend) on 13 Nov to keep it out of the feature freeze. Until then `frontend/src/lib/api-types.ts` is kept in step with `/api/docs` by hand.
+
 [↑ Back to contents](#contents)
 
 ### F1 Accounts & Riot linking
@@ -383,7 +411,7 @@ Stories per sprint in priority order. ✂️ = cut line, 👤 = project manager 
 
 **Depends on:** [FF-003 Set up Auth0 for development](#ff-003-set-up-auth0-for-development)
 
-**Blocks:** [FF-503](#ff-503-home-page)
+**Blocks:** [FF-503](#ff-503-home-page), [FF-515](#ff-515-connect-home-and-profile-to-the-real-gateway)
 
 #### FF-103 Check sign-in on every Gateway request
 
@@ -412,7 +440,7 @@ Stories per sprint in priority order. ✂️ = cut line, 👤 = project manager 
 
 **Depends on:** [FF-003 Set up Auth0 for development](#ff-003-set-up-auth0-for-development), [FF-105 Create users on their first sign-in](#ff-105-create-users-on-their-first-sign-in)
 
-**Blocks:** [FF-104](#ff-104-check-sign-in-on-websocket-connections), [FF-106](#ff-106-change-your-display-name), [FF-109](#ff-109-start-linking-a-riot-account), [FF-303](#ff-303-create-and-join-rooms), [FF-602](#ff-602-admin-role-and-a-private-status-page), [FF-618](#ff-618-invite-only-live-site-until-riot-approves-us)
+**Blocks:** [FF-104](#ff-104-check-sign-in-on-websocket-connections), [FF-106](#ff-106-change-your-display-name), [FF-109](#ff-109-start-linking-a-riot-account), [FF-303](#ff-303-create-and-join-rooms), [FF-515](#ff-515-connect-home-and-profile-to-the-real-gateway), [FF-602](#ff-602-admin-role-and-a-private-status-page), [FF-618](#ff-618-invite-only-live-site-until-riot-approves-us)
 
 #### FF-104 Check sign-in on WebSocket connections
 
@@ -437,7 +465,7 @@ Stories per sprint in priority order. ✂️ = cut line, 👤 = project manager 
 
 **Depends on:** [FF-103 Check sign-in on every Gateway request](#ff-103-check-sign-in-on-every-gateway-request)
 
-**Blocks:** [FF-304](#ff-304-forward-room-events-to-browsers), [FF-305](#ff-305-lock-down-room-channels)
+**Blocks:** [FF-304](#ff-304-forward-room-events-to-browsers), [FF-305](#ff-305-lock-down-room-channels), [FF-516](#ff-516-connect-the-room-screens-to-the-live-room)
 
 #### FF-105 Create users on their first sign-in
 
@@ -465,7 +493,7 @@ Stories per sprint in priority order. ✂️ = cut line, 👤 = project manager 
 
 **Depends on:** [FF-002 Database setup and migrations in each service](#ff-002-database-setup-and-migrations-in-each-service)
 
-**Blocks:** [FF-103](#ff-103-check-sign-in-on-every-gateway-request), [FF-106](#ff-106-change-your-display-name), [FF-109](#ff-109-start-linking-a-riot-account)
+**Blocks:** [FF-103](#ff-103-check-sign-in-on-every-gateway-request), [FF-106](#ff-106-change-your-display-name), [FF-109](#ff-109-start-linking-a-riot-account), [FF-515](#ff-515-connect-home-and-profile-to-the-real-gateway), [FF-519](#ff-519-save-your-look-and-use-it-in-rooms)
 
 #### FF-106 Change your display name
 
@@ -490,7 +518,7 @@ Stories per sprint in priority order. ✂️ = cut line, 👤 = project manager 
 
 **Depends on:** [FF-103 Check sign-in on every Gateway request](#ff-103-check-sign-in-on-every-gateway-request), [FF-105 Create users on their first sign-in](#ff-105-create-users-on-their-first-sign-in)
 
-**Blocks:** [FF-504](#ff-504-profile-page)
+**Blocks:** [FF-515](#ff-515-connect-home-and-profile-to-the-real-gateway)
 
 #### FF-109 Start linking a Riot account
 
@@ -520,7 +548,7 @@ Stories per sprint in priority order. ✂️ = cut line, 👤 = project manager 
 
 **Depends on:** [FF-103 Check sign-in on every Gateway request](#ff-103-check-sign-in-on-every-gateway-request), [FF-105 Create users on their first sign-in](#ff-105-create-users-on-their-first-sign-in), [FF-001 Mock Riot Sign-On API](#ff-001-mock-riot-sign-on-api)
 
-**Blocks:** [FF-110](#ff-110-finish-linking-a-riot-account)
+**Blocks:** [FF-110](#ff-110-finish-linking-a-riot-account), [FF-515](#ff-515-connect-home-and-profile-to-the-real-gateway)
 
 #### FF-110 Finish linking a Riot account
 
@@ -549,7 +577,7 @@ Stories per sprint in priority order. ✂️ = cut line, 👤 = project manager 
 
 **Depends on:** [FF-109 Start linking a Riot account](#ff-109-start-linking-a-riot-account), [FF-202 Update contracts for 24-hour freshness and sync status in Account](#ff-202-update-contracts-for-24-hour-freshness-and-sync-status-in-account)
 
-**Blocks:** [FF-111](#ff-111-unlink-riot-and-delete-your-account), [FF-112](#ff-112-check-match-data-freshness-at-sign-in), [FF-504](#ff-504-profile-page), [FF-601](#ff-601-security-basics)
+**Blocks:** [FF-111](#ff-111-unlink-riot-and-delete-your-account), [FF-112](#ff-112-check-match-data-freshness-at-sign-in), [FF-515](#ff-515-connect-home-and-profile-to-the-real-gateway), [FF-601](#ff-601-security-basics)
 
 #### FF-111 Unlink Riot and delete your account
 
@@ -575,9 +603,11 @@ Stories per sprint in priority order. ✂️ = cut line, 👤 = project manager 
 - [`RiotLinkController.java:49`](https://github.com/SaswatM-62/friendlyfire/blob/main/services/gateway-service/src/main/java/com/friendlyfire/gateway/web/RiotLinkController.java#L49) (DELETE /api/link/riot) <sub>`services/gateway-service/src/main/java/com/friendlyfire/gateway/web/RiotLinkController.java`</sub>
 - [`MeController.java:44`](https://github.com/SaswatM-62/friendlyfire/blob/main/services/gateway-service/src/main/java/com/friendlyfire/gateway/web/MeController.java#L44) (DELETE /api/me) <sub>`services/gateway-service/src/main/java/com/friendlyfire/gateway/web/MeController.java`</sub>
 
-**Depends on:** [FF-110 Finish linking a Riot account](#ff-110-finish-linking-a-riot-account), [FF-209 Serve match data over gRPC](#ff-209-serve-match-data-over-grpc)
+**Depends on:** [FF-110 Finish linking a Riot account](#ff-110-finish-linking-a-riot-account), [FF-209 Serve match data over gRPC](#ff-209-serve-match-data-over-grpc), [FF-202 Update contracts for 24-hour freshness and sync status in Account](#ff-202-update-contracts-for-24-hour-freshness-and-sync-status-in-account)
 
-**Blocks:** [FF-504](#ff-504-profile-page)
+**Blocks:** [FF-515](#ff-515-connect-home-and-profile-to-the-real-gateway)
+
+**Notes:** The Gateway's endpoints are done in the Gateway PR. Taking the player out of any room first (`RoomService.RemovePlayer`, ADR-027) is a `TODO(ff)` in `MeController.deleteAccount()`: the RPC comes with [FF-202](#ff-202-update-contracts-for-24-hour-freshness-and-sync-status-in-account).
 
 #### FF-112 Check match data freshness at sign-in
 
@@ -603,7 +633,9 @@ Stories per sprint in priority order. ✂️ = cut line, 👤 = project manager 
 
 **Depends on:** [FF-202 Update contracts for 24-hour freshness and sync status in Account](#ff-202-update-contracts-for-24-hour-freshness-and-sync-status-in-account), [FF-209 Serve match data over gRPC](#ff-209-serve-match-data-over-grpc), [FF-110 Finish linking a Riot account](#ff-110-finish-linking-a-riot-account)
 
-**Blocks:** [FF-307](#ff-307-show-whos-ready-to-play), [FF-504](#ff-504-profile-page)
+**Blocks:** [FF-307](#ff-307-show-whos-ready-to-play), [FF-515](#ff-515-connect-home-and-profile-to-the-real-gateway)
+
+**Notes:** The Gateway's `GET /api/link/riot/status` answers 501 until Account's sync-status RPC exists (a `TODO(ff)` in `RiotLinkController.status()`). The Gateway no longer has a Match Data client (ADR-010).
 
 #### FF-614 Real Riot Sign-On client
 
@@ -651,6 +683,8 @@ Stories per sprint in priority order. ✂️ = cut line, 👤 = project manager 
 - quiz_service.proto: GenerateQuiz takes a list of question keys to avoid, so play again doesn't repeat the last quiz's questions.
 - match_data_service.proto: change "It only ever holds data for players who linked their account (opted in)" to say that Match Data stores the stats of everyone in a linked player's matches (for comparisons), but only ever shows or generates data about players who linked their account.
 - room_service.proto: Player and JoinRoomRequest carry the player's Riot tag line, so the room can tell two players with the same display name apart (used by FF-303).
+- room_service.proto: rename the vote's WAIT option to PAUSE (`VOTE_OPTION_PAUSE`, `Vote.pause_votes`) for ADR-026. Until then the Gateway maps the frontend's "PAUSE" vote to `VOTE_OPTION_WAIT` and sends `wait_votes` as `pauseVotes`.
+- account_service.proto: fix the `redirect_uri` example. Riot sends the browser to the frontend's `/link/riot/callback` page, which finishes the link through the Gateway (ADR-007), not to `/api/link/riot/callback`.
 
 **Done when**
 
@@ -658,7 +692,7 @@ Stories per sprint in priority order. ✂️ = cut line, 👤 = project manager 
 - The health tree shows room-service → account-service.
 - The status page shows every check passing with the new tree.
 
-**Blocks:** [FF-110](#ff-110-finish-linking-a-riot-account), [FF-112](#ff-112-check-match-data-freshness-at-sign-in), [FF-209](#ff-209-serve-match-data-over-grpc), [FF-303](#ff-303-create-and-join-rooms)
+**Blocks:** [FF-110](#ff-110-finish-linking-a-riot-account), [FF-111](#ff-111-unlink-riot-and-delete-your-account), [FF-112](#ff-112-check-match-data-freshness-at-sign-in), [FF-209](#ff-209-serve-match-data-over-grpc), [FF-303](#ff-303-create-and-join-rooms)
 
 **Notes:** buf breaking will flag the removed field. That's acceptable before the first release: the PR description says so, and a project manager adds the breaking-change label so CI skips buf breaking for this PR.
 
@@ -891,7 +925,7 @@ Stories per sprint in priority order. ✂️ = cut line, 👤 = project manager 
 
 **Goal:** Players can create and join rooms with a code, see each other live, see who is ready, and recover from dropped connections.
 
-*12 stories · 46 dev hours.*
+*13 stories · 54 dev hours.*
 
 #### FF-301 Room state and room codes
 
@@ -946,7 +980,7 @@ Stories per sprint in priority order. ✂️ = cut line, 👤 = project manager 
 
 **Depends on:** [FF-301 Room state and room codes](#ff-301-room-state-and-room-codes)
 
-**Blocks:** [FF-303](#ff-303-create-and-join-rooms), [FF-304](#ff-304-forward-room-events-to-browsers), [FF-311](#ff-311-close-abandoned-rooms), [FF-417](#ff-417-run-the-quiz-from-countdown-to-final-standings)
+**Blocks:** [FF-303](#ff-303-create-and-join-rooms), [FF-304](#ff-304-forward-room-events-to-browsers), [FF-311](#ff-311-close-abandoned-rooms), [FF-315](#ff-315-room-chat-that-lasts-as-long-as-the-room), [FF-417](#ff-417-run-the-quiz-from-countdown-to-final-standings)
 
 #### FF-303 Create and join rooms
 
@@ -979,9 +1013,9 @@ Stories per sprint in priority order. ✂️ = cut line, 👤 = project manager 
 
 **Depends on:** [FF-301 Room state and room codes](#ff-301-room-state-and-room-codes), [FF-302 Stream live room events](#ff-302-stream-live-room-events), [FF-103 Check sign-in on every Gateway request](#ff-103-check-sign-in-on-every-gateway-request), [FF-202 Update contracts for 24-hour freshness and sync status in Account](#ff-202-update-contracts-for-24-hour-freshness-and-sync-status-in-account)
 
-**Blocks:** [FF-305](#ff-305-lock-down-room-channels), [FF-306](#ff-306-leave-kick-and-change-settings), [FF-307](#ff-307-show-whos-ready-to-play), [FF-314](#ff-314-practice-bots-for-development), [FF-416](#ff-416-start-a-quiz), [FF-503](#ff-503-home-page), [FF-601](#ff-601-security-basics)
+**Blocks:** [FF-305](#ff-305-lock-down-room-channels), [FF-306](#ff-306-leave-kick-and-change-settings), [FF-307](#ff-307-show-whos-ready-to-play), [FF-314](#ff-314-practice-bots-for-development), [FF-315](#ff-315-room-chat-that-lasts-as-long-as-the-room), [FF-416](#ff-416-start-a-quiz), [FF-515](#ff-515-connect-home-and-profile-to-the-real-gateway), [FF-519](#ff-519-save-your-look-and-use-it-in-rooms), [FF-601](#ff-601-security-basics)
 
-**Notes:** Players show as not ready until FF-307 adds the data status.
+**Notes:** Players show as not ready until FF-307 adds the data status. The Gateway's room endpoints are done in the Gateway PR. Passing the player's Riot tag line to `JoinRoom` is a `TODO(ff)` in `RoomController.join()`: the field comes with [FF-202](#ff-202-update-contracts-for-24-hour-freshness-and-sync-status-in-account).
 
 #### FF-304 Forward room events to browsers
 
@@ -1006,7 +1040,7 @@ Stories per sprint in priority order. ✂️ = cut line, 👤 = project manager 
 
 **Depends on:** [FF-302 Stream live room events](#ff-302-stream-live-room-events), [FF-104 Check sign-in on WebSocket connections](#ff-104-check-sign-in-on-websocket-connections)
 
-**Blocks:** [FF-306](#ff-306-leave-kick-and-change-settings), [FF-308](#ff-308-handle-dropped-connections-on-the-server), [FF-310](#ff-310-network-bar-and-everyones-connection-quality), [FF-505](#ff-505-lobby-screen)
+**Blocks:** [FF-306](#ff-306-leave-kick-and-change-settings), [FF-308](#ff-308-handle-dropped-connections-on-the-server), [FF-310](#ff-310-network-bar-and-everyones-connection-quality), [FF-315](#ff-315-room-chat-that-lasts-as-long-as-the-room), [FF-516](#ff-516-connect-the-room-screens-to-the-live-room)
 
 #### FF-305 Lock down room channels
 
@@ -1058,7 +1092,7 @@ Stories per sprint in priority order. ✂️ = cut line, 👤 = project manager 
 
 **Depends on:** [FF-303 Create and join rooms](#ff-303-create-and-join-rooms), [FF-304 Forward room events to browsers](#ff-304-forward-room-events-to-browsers)
 
-**Blocks:** [FF-505](#ff-505-lobby-screen)
+**Blocks:** [FF-516](#ff-516-connect-the-room-screens-to-the-live-room)
 
 #### FF-307 Show who's ready to play
 
@@ -1079,6 +1113,8 @@ Stories per sprint in priority order. ✂️ = cut line, 👤 = project manager 
 - The host can't start until every player is SYNCED (test).
 
 **Depends on:** [FF-112 Check match data freshness at sign-in](#ff-112-check-match-data-freshness-at-sign-in), [FF-303 Create and join rooms](#ff-303-create-and-join-rooms)
+
+**Blocks:** [FF-516](#ff-516-connect-the-room-screens-to-the-live-room)
 
 #### FF-308 Handle dropped connections on the server
 
@@ -1107,7 +1143,7 @@ Stories per sprint in priority order. ✂️ = cut line, 👤 = project manager 
 
 **Depends on:** [FF-304 Forward room events to browsers](#ff-304-forward-room-events-to-browsers)
 
-**Blocks:** [FF-309](#ff-309-reconnect-automatically-in-the-browser), [FF-311](#ff-311-close-abandoned-rooms), [FF-419](#ff-419-vote-to-continue-after-a-disconnect)
+**Blocks:** [FF-311](#ff-311-close-abandoned-rooms), [FF-419](#ff-419-vote-to-continue-after-a-disconnect), [FF-516](#ff-516-connect-the-room-screens-to-the-live-room)
 
 #### FF-309 Reconnect automatically in the browser
 
@@ -1124,10 +1160,12 @@ Stories per sprint in priority order. ✂️ = cut line, 👤 = project manager 
 
 **Done when**
 
-- Going offline for 10 seconds mid-question resumes on the same question.
-- Refreshing in the lobby keeps you in the room.
+- With the fake backend's "Drop my connection", the room shows "Reconnecting…", reconnects with backoff (1, 2, 4… seconds, at most 30), rejoins and carries on (backoff test).
+- With the fake backend's "Other tab", the room shows "You're playing in another tab or on another device" with Play here, and stops retrying.
 
-**Depends on:** [FF-308 Handle dropped connections on the server](#ff-308-handle-dropped-connections-on-the-server), [FF-502 Frontend foundation](#ff-502-frontend-foundation)
+"Offline for 10 seconds mid-question" and "refreshing in the lobby" against the real server moved to [FF-516](#ff-516-connect-the-room-screens-to-the-live-room).
+
+**Depends on:** [FF-502 Frontend foundation](#ff-502-frontend-foundation), [FF-513 Fake backend for building screens](#ff-513-fake-backend-for-building-screens)
 
 #### FF-310 Network bar and everyone's connection quality
 
@@ -1192,6 +1230,34 @@ Stories per sprint in priority order. ✂️ = cut line, 👤 = project manager 
 **Depends on:** [FF-303 Create and join rooms](#ff-303-create-and-join-rooms), [FF-417 Run the quiz from countdown to final standings](#ff-417-run-the-quiz-from-countdown-to-final-standings), [FF-418 Answer questions](#ff-418-answer-questions), [FF-210 Offline match data from saved responses](#ff-210-offline-match-data-from-saved-responses)
 
 **Notes:** Moved after the demo: it needs a Room contract change (an RPC to add bots) and fixture players under fake user IDs, which makes it bigger than M.
+
+#### FF-315 Room chat that lasts as long as the room
+
+**Backlog** · Size **L** · **P2** · Owner: anyone · `contract` `room` `gateway` `frontend` · [issue](https://github.com/SaswatM-62/friendlyfire/issues?q=is%3Aissue+%22FF-315%22+in%3Atitle)
+
+> As a player, I want the room's chat to still be there after a refresh or a dropped connection so that I don't miss what my friends said.
+
+**What to build**
+
+Room chat is built in the frontend and its fake backend only (`docs/realtime-messages.md`, "Room chat (proposed)"); against the real Gateway a message goes nowhere today. A project manager approves the contract first.
+
+- **Contract** (`room_service.proto`): `SendChatMessage(room_code, user_id, text)` and `GetChatHistory(room_code, user_id)`, a `ChatMessage` (`message_id`, `user_id`, `text`, `sent_at`), the `CHAT_MESSAGE` event type and a `chat` field on `RoomEvent`. History stays out of `RoomSnapshot`, which every event carries in full.
+- **Room:** keeps the room's last 200 messages with the room (in memory today, in the `room` schema after ADR-025) and drops them when the room closes. Messages are 1–200 characters after trimming, from members only (`PERMISSION_DENIED` otherwise, `INVALID_ARGUMENT` for an empty or long one). Each one goes to everyone as a `CHAT_MESSAGE` event.
+- **Gateway:** `/app/room/{code}/chat` calls `SendChatMessage` with the session's player, under a chat rate limit (about 5 messages per 5 seconds per player); `GET /api/rooms/{code}/chat` calls `GetChatHistory`; the event JSON carries `chat`.
+- **Frontend:** load the history when the room loads and after a rejoin, then add live messages, skipping any already shown (by `message_id`). A deleted player's messages say "Deleted player" (ADR-027).
+- **Decide:** can players chat while a question is open ("it's Sam!")? Either Room refuses messages during `QUESTION` (`FAILED_PRECONDITION`) and the frontend disables the input, or chat stays open.
+
+**Done when**
+
+- A message sent in one browser shows in everyone's chat, and is still there after a refresh or a reconnect.
+- A player who isn't in the room can't send to or read the room's chat (test).
+- A room's messages are gone once it closes (test).
+- The sixth message within 5 seconds is refused with RATE_LIMITED (test).
+- A project manager has decided whether chat is open during questions, and Room and the frontend follow it.
+
+**Depends on:** [FF-302 Stream live room events](#ff-302-stream-live-room-events), [FF-303 Create and join rooms](#ff-303-create-and-join-rooms), [FF-304 Forward room events to browsers](#ff-304-forward-room-events-to-browsers)
+
+**Notes:** A contract change, so it needs a project manager's approval; it can share [FF-202](#ff-202-update-contracts-for-24-hour-freshness-and-sync-status-in-account)'s contract PR. Add to the Privacy Policy (FF-610) that chat isn't kept after the room closes. If this isn't built for the demo, hide the chat input against the real Gateway, because messages go nowhere.
 
 [↑ Back to contents](#contents)
 
@@ -1553,7 +1619,7 @@ Stories per sprint in priority order. ✂️ = cut line, 👤 = project manager 
 
 **Depends on:** [FF-414 Score a quiz while it runs](#ff-414-score-a-quiz-while-it-runs)
 
-**Blocks:** [FF-510](#ff-510-history-page)
+**Blocks:** [FF-517](#ff-517-connect-history-to-the-real-gateway)
 
 #### FF-416 Start a quiz
 
@@ -1581,7 +1647,7 @@ Stories per sprint in priority order. ✂️ = cut line, 👤 = project manager 
 
 **Depends on:** [FF-303 Create and join rooms](#ff-303-create-and-join-rooms), [FF-403 Generate a whole quiz in one call](#ff-403-generate-a-whole-quiz-in-one-call), [FF-414 Score a quiz while it runs](#ff-414-score-a-quiz-while-it-runs)
 
-**Blocks:** [FF-603](#ff-603-end-to-end-test-of-a-full-quiz)
+**Blocks:** [FF-516](#ff-516-connect-the-room-screens-to-the-live-room), [FF-603](#ff-603-end-to-end-test-of-a-full-quiz)
 
 #### FF-417 Run the quiz from countdown to final standings
 
@@ -1606,7 +1672,7 @@ Stories per sprint in priority order. ✂️ = cut line, 👤 = project manager 
 
 **Depends on:** [FF-301 Room state and room codes](#ff-301-room-state-and-room-codes), [FF-302 Stream live room events](#ff-302-stream-live-room-events), [FF-414 Score a quiz while it runs](#ff-414-score-a-quiz-while-it-runs)
 
-**Blocks:** [FF-314](#ff-314-practice-bots-for-development), [FF-418](#ff-418-answer-questions), [FF-419](#ff-419-vote-to-continue-after-a-disconnect), [FF-603](#ff-603-end-to-end-test-of-a-full-quiz)
+**Blocks:** [FF-314](#ff-314-practice-bots-for-development), [FF-418](#ff-418-answer-questions), [FF-419](#ff-419-vote-to-continue-after-a-disconnect), [FF-516](#ff-516-connect-the-room-screens-to-the-live-room), [FF-603](#ff-603-end-to-end-test-of-a-full-quiz)
 
 #### FF-418 Answer questions
 
@@ -1633,7 +1699,7 @@ Stories per sprint in priority order. ✂️ = cut line, 👤 = project manager 
 
 **Depends on:** [FF-417 Run the quiz from countdown to final standings](#ff-417-run-the-quiz-from-countdown-to-final-standings)
 
-**Blocks:** [FF-314](#ff-314-practice-bots-for-development), [FF-506](#ff-506-question-screen), [FF-603](#ff-603-end-to-end-test-of-a-full-quiz)
+**Blocks:** [FF-314](#ff-314-practice-bots-for-development), [FF-516](#ff-516-connect-the-room-screens-to-the-live-room), [FF-603](#ff-603-end-to-end-test-of-a-full-quiz)
 
 #### FF-419 Vote to continue after a disconnect
 
@@ -1660,7 +1726,7 @@ Stories per sprint in priority order. ✂️ = cut line, 👤 = project manager 
 
 **Depends on:** [FF-308 Handle dropped connections on the server](#ff-308-handle-dropped-connections-on-the-server), [FF-417 Run the quiz from countdown to final standings](#ff-417-run-the-quiz-from-countdown-to-final-standings)
 
-**Blocks:** [FF-509](#ff-509-vote-screen)
+**Blocks:** [FF-516](#ff-516-connect-the-room-screens-to-the-live-room)
 
 [↑ Back to contents](#contents)
 
@@ -1668,7 +1734,7 @@ Stories per sprint in priority order. ✂️ = cut line, 👤 = project manager 
 
 **Goal:** The app looks and feels like a party game on desktop and phone: dark theme, clear screens for every phase, animations and sound.
 
-*14 stories · 56 dev hours.*
+*19 stories · 78 dev hours.*
 
 #### FF-501 Design the look with Claude Design
 
@@ -1726,10 +1792,12 @@ Stories per sprint in priority order. ✂️ = cut line, 👤 = project manager 
 
 **Done when**
 
-- Creating a room lands on the room page.
-- A wrong code shows "Room not found".
+- With the fake backend, creating a room lands on the room page (test).
+- With the fake backend, a wrong code shows "Room not found" (test).
 
-**Depends on:** [FF-102 Sign in on the frontend](#ff-102-sign-in-on-the-frontend), [FF-303 Create and join rooms](#ff-303-create-and-join-rooms), [FF-502 Frontend foundation](#ff-502-frontend-foundation)
+Checking both against the real Gateway moved to [FF-515](#ff-515-connect-home-and-profile-to-the-real-gateway).
+
+**Depends on:** [FF-102 Sign in on the frontend](#ff-102-sign-in-on-the-frontend), [FF-502 Frontend foundation](#ff-502-frontend-foundation), [FF-513 Fake backend for building screens](#ff-513-fake-backend-for-building-screens)
 
 **Blocks:** [FF-505](#ff-505-lobby-screen)
 
@@ -1750,13 +1818,15 @@ Stories per sprint in priority order. ✂️ = cut line, 👤 = project manager 
 
 **Done when**
 
-- Linking, the sync countdown, unlinking and deleting all work from this page.
+- With the fake backend, changing the name, linking, the sync countdown, unlinking and deleting all work from this page (the name, unlinking, deleting and link errors have tests in `components/pages.test.tsx`).
+
+Checking these against the real Gateway moved to [FF-515](#ff-515-connect-home-and-profile-to-the-real-gateway).
 
 **Code locations** (`TODO(ff)` comments)
 
 - [`page.tsx:1`](https://github.com/SaswatM-62/friendlyfire/blob/main/frontend/src/app/profile/page.tsx#L1) <sub>`frontend/src/app/profile/page.tsx`</sub>
 
-**Depends on:** [FF-106 Change your display name](#ff-106-change-your-display-name), [FF-110 Finish linking a Riot account](#ff-110-finish-linking-a-riot-account), [FF-111 Unlink Riot and delete your account](#ff-111-unlink-riot-and-delete-your-account), [FF-112 Check match data freshness at sign-in](#ff-112-check-match-data-freshness-at-sign-in)
+**Depends on:** [FF-513 Fake backend for building screens](#ff-513-fake-backend-for-building-screens)
 
 #### FF-505 Lobby screen
 
@@ -1775,14 +1845,16 @@ Stories per sprint in priority order. ✂️ = cut line, 👤 = project manager 
 
 **Done when**
 
-- Two browsers see joins, settings changes and readiness live.
-- Start is disabled with a reason until everyone is ready.
+- With the fake backend, joins, settings changes, readiness and kicks update live.
+- Start is disabled with a reason until everyone is ready (test).
+
+The two-browser check against the real server moved to [FF-516](#ff-516-connect-the-room-screens-to-the-live-room).
 
 **Code locations** (`TODO(ff)` comments)
 
 - [`page.tsx:1`](https://github.com/SaswatM-62/friendlyfire/blob/main/frontend/src/app/room/%5BroomCode%5D/page.tsx#L1) <sub>`frontend/src/app/room/[roomCode]/page.tsx`</sub>
 
-**Depends on:** [FF-304 Forward room events to browsers](#ff-304-forward-room-events-to-browsers), [FF-306 Leave, kick and change settings](#ff-306-leave-kick-and-change-settings), [FF-503 Home page](#ff-503-home-page), [FF-513 Fake backend for building screens](#ff-513-fake-backend-for-building-screens)
+**Depends on:** [FF-503 Home page](#ff-503-home-page), [FF-513 Fake backend for building screens](#ff-513-fake-backend-for-building-screens)
 
 **Blocks:** [FF-512](#ff-512-phone-accessibility-and-polish-pass), [FF-603](#ff-603-end-to-end-test-of-a-full-quiz)
 
@@ -1804,9 +1876,11 @@ Stories per sprint in priority order. ✂️ = cut line, 👤 = project manager 
 **Done when**
 
 - It works at 375 px wide.
-- The timer stays within half a second of the server deadline.
+- The timer follows the server's phase deadline, corrected by the clock offset worked out from the ping (tests in `lib/helpers.test.ts`).
 
-**Depends on:** [FF-418 Answer questions](#ff-418-answer-questions), [FF-513 Fake backend for building screens](#ff-513-fake-backend-for-building-screens)
+Checking the timer against the real server (within half a second) moved to [FF-516](#ff-516-connect-the-room-screens-to-the-live-room).
+
+**Depends on:** [FF-513 Fake backend for building screens](#ff-513-fake-backend-for-building-screens)
 
 **Blocks:** [FF-511](#ff-511-sound-effects), [FF-512](#ff-512-phone-accessibility-and-polish-pass), [FF-603](#ff-603-end-to-end-test-of-a-full-quiz)
 
@@ -1826,7 +1900,9 @@ Stories per sprint in priority order. ✂️ = cut line, 👤 = project manager 
 
 **Done when**
 
-- After each question, everyone sees the same reveal and scoreboard.
+- With the fake backend, the reveal shows the right answer, everyone's picks and points, the explanation, the scoreboard with rank changes, and the countdown to the next question (tests).
+
+"Everyone sees the same reveal and scoreboard" moved to [FF-516](#ff-516-connect-the-room-screens-to-the-live-room).
 
 **Depends on:** [FF-513 Fake backend for building screens](#ff-513-fake-backend-for-building-screens)
 
@@ -1846,7 +1922,9 @@ Stories per sprint in priority order. ✂️ = cut line, 👤 = project manager 
 
 **Done when**
 
-- Play again starts a new quiz in the same room.
+- With the fake backend, the podium, confetti and full standings show, and Play again starts a new quiz in the same room; guests wait for the host (tests).
+
+Checking Play again against the real server moved to [FF-516](#ff-516-connect-the-room-screens-to-the-live-room).
 
 **Depends on:** [FF-513 Fake backend for building screens](#ff-513-fake-backend-for-building-screens)
 
@@ -1867,9 +1945,13 @@ Stories per sprint in priority order. ✂️ = cut line, 👤 = project manager 
 
 **Done when**
 
-- All three outcomes work in a two-browser test.
+- With the fake backend, all three outcomes work: pause, continue without them, and end the quiz (tests).
 
-**Depends on:** [FF-419 Vote to continue after a disconnect](#ff-419-vote-to-continue-after-a-disconnect), [FF-513 Fake backend for building screens](#ff-513-fake-backend-for-building-screens)
+The two-browser check against the real server moved to [FF-516](#ff-516-connect-the-room-screens-to-the-live-room).
+
+**Depends on:** [FF-513 Fake backend for building screens](#ff-513-fake-backend-for-building-screens)
+
+**Notes:** The screen follows the Architecture page's ADR-026 (a "Pause 1 minute" option and a paused screen), not the "Wait" option in today's room contract. The contract change is ADR-026's, listed under "Not built yet".
 
 #### FF-510 History page
 
@@ -1884,14 +1966,16 @@ Stories per sprint in priority order. ✂️ = cut line, 👤 = project manager 
 
 **Done when**
 
-- Load more fetches the next page.
-- Opening a quiz shows its final scoreboard.
+- With the fake backend, Load more fetches the next page (test).
+- With the fake backend, opening a quiz shows its final scoreboard (test).
+
+Checking both against the real Gateway moved to [FF-517](#ff-517-connect-history-to-the-real-gateway).
 
 **Code locations** (`TODO(ff)` comments)
 
 - [`page.tsx:1`](https://github.com/SaswatM-62/friendlyfire/blob/main/frontend/src/app/history/page.tsx#L1) <sub>`frontend/src/app/history/page.tsx`</sub>
 
-**Depends on:** [FF-415 Quiz history on the server](#ff-415-quiz-history-on-the-server)
+**Depends on:** [FF-513 Fake backend for building screens](#ff-513-fake-backend-for-building-screens)
 
 **Blocks:** [FF-512](#ff-512-phone-accessibility-and-polish-pass)
 
@@ -1954,7 +2038,7 @@ Stories per sprint in priority order. ✂️ = cut line, 👤 = project manager 
 
 **Depends on:** [FF-005 Gateway API reference for the frontend](#ff-005-gateway-api-reference-for-the-frontend), [FF-502 Frontend foundation](#ff-502-frontend-foundation)
 
-**Blocks:** [FF-505](#ff-505-lobby-screen), [FF-506](#ff-506-question-screen), [FF-507](#ff-507-reveal-and-scoreboard), [FF-508](#ff-508-final-standings-and-play-again), [FF-509](#ff-509-vote-screen)
+**Blocks:** [FF-309](#ff-309-reconnect-automatically-in-the-browser), [FF-503](#ff-503-home-page), [FF-504](#ff-504-profile-page), [FF-505](#ff-505-lobby-screen), [FF-506](#ff-506-question-screen), [FF-507](#ff-507-reveal-and-scoreboard), [FF-508](#ff-508-final-standings-and-play-again), [FF-509](#ff-509-vote-screen), [FF-510](#ff-510-history-page)
 
 #### FF-514 Link previews and page titles
 
@@ -1969,9 +2053,140 @@ Stories per sprint in priority order. ✂️ = cut line, 👤 = project manager 
 
 **Done when**
 
-- Pasting an invite link in Discord shows the preview card.
+- Every page has its own title, and the Open Graph and Twitter tags and preview image are served (an invite link's preview says "Join my FriendlyFire room" and names nobody).
+
+Checking the card in Discord needs the live site, so it moved to [FF-608](#ff-608-frontend-hosting-and-production-sign-in).
 
 **Depends on:** [FF-502 Frontend foundation](#ff-502-frontend-foundation)
+
+#### FF-515 Connect home and profile to the real Gateway
+
+**Sprint 4** · Size **M** · **P1** · Owner: anyone · `frontend` · [issue](https://github.com/SaswatM-62/friendlyfire/issues?q=is%3Aissue+%22FF-515%22+in%3Atitle)
+
+> As a player, I want the home and profile pages to work with my real account so that I can open rooms and link Riot for real.
+
+**What to build**
+
+- Run the frontend against the real Gateway (fake backend off) and fix any difference between its responses and `frontend/src/lib/api-types.ts`.
+- After sign-in, `GET /api/me` creates the user and the home page shows them.
+- Home: create a room, join with a code, the Link Riot prompt, invite links opened while signed out.
+- Profile: change the name, link through the mock RSO, the sync countdown, unlink, delete.
+- Update the fake backend's handlers wherever the real responses differ, so building screens with it stays accurate.
+
+**Done when**
+
+- Creating a room lands on the room page (from FF-503).
+- A wrong code shows "Room not found" (from FF-503).
+- Linking, the sync countdown, unlinking and deleting all work from the profile page (from FF-504).
+- A new display name is saved and shows on the home page.
+
+**Depends on:** [FF-102 Sign in on the frontend](#ff-102-sign-in-on-the-frontend), [FF-103 Check sign-in on every Gateway request](#ff-103-check-sign-in-on-every-gateway-request), [FF-105 Create users on their first sign-in](#ff-105-create-users-on-their-first-sign-in), [FF-106 Change your display name](#ff-106-change-your-display-name), [FF-109 Start linking a Riot account](#ff-109-start-linking-a-riot-account), [FF-110 Finish linking a Riot account](#ff-110-finish-linking-a-riot-account), [FF-111 Unlink Riot and delete your account](#ff-111-unlink-riot-and-delete-your-account), [FF-112 Check match data freshness at sign-in](#ff-112-check-match-data-freshness-at-sign-in), [FF-303 Create and join rooms](#ff-303-create-and-join-rooms)
+
+**Notes:** Split out of FF-503 and FF-504, whose screens were built against the fake backend first. Each Done when line can be ticked as soon as its server story is merged. Signing in against the real Gateway needs the Auth0 post-login Action in the dev tenant (`infra/auth0/post-login-action.js`, see FF-003).
+
+#### FF-516 Connect the room screens to the live room
+
+**Sprint 4** · Size **L** · **P1** · Owner: anyone · `frontend` · [issue](https://github.com/SaswatM-62/friendlyfire/issues?q=is%3Aissue+%22FF-516%22+in%3Atitle)
+
+> As a player, I want the room screens to run on the real server so that my friends and I can play a whole quiz together.
+
+**What to build**
+
+- Turn the fake backend off and play whole quizzes in two or more browsers: lobby, countdown, questions, reveals, a disconnect and vote, the podium, play again.
+- Fix any difference between the server's room snapshots and `docs/realtime-messages.md` / `frontend/src/lib/api-types.ts`. Drop "Planned" from the doc for each field that arrives.
+- Check that the clock offset from the pong's `serverTime` (the Gateway sends it) keeps the timers on the server's deadlines.
+- Update the fake room wherever the real server behaves differently.
+
+**Done when**
+
+- Two browsers see joins, settings changes and readiness live (from FF-505).
+- The question timer stays within half a second of the server deadline (from FF-506).
+- After each question, everyone sees the same reveal and scoreboard (from FF-507).
+- Play again starts a new quiz in the same room (from FF-508).
+- All three vote outcomes work in a two-browser test (from FF-509).
+- Going offline for 10 seconds mid-question resumes on the same question (from FF-309).
+- Refreshing in the lobby keeps you in the room (from FF-309).
+
+**Depends on:** [FF-104 Check sign-in on WebSocket connections](#ff-104-check-sign-in-on-websocket-connections), [FF-304 Forward room events to browsers](#ff-304-forward-room-events-to-browsers), [FF-306 Leave, kick and change settings](#ff-306-leave-kick-and-change-settings), [FF-307 Show who's ready to play](#ff-307-show-whos-ready-to-play), [FF-308 Handle dropped connections on the server](#ff-308-handle-dropped-connections-on-the-server), [FF-416 Start a quiz](#ff-416-start-a-quiz), [FF-417 Run the quiz from countdown to final standings](#ff-417-run-the-quiz-from-countdown-to-final-standings), [FF-418 Answer questions](#ff-418-answer-questions), [FF-419 Vote to continue after a disconnect](#ff-419-vote-to-continue-after-a-disconnect), [FF-518 Contract fields the finished screens need](#ff-518-contract-fields-the-finished-screens-need)
+
+**Blocks:** [FF-519](#ff-519-save-your-look-and-use-it-in-rooms)
+
+**Notes:** Split out of FF-505 to FF-509 and FF-309, whose screens were built against the fake backend first. FF-603's end-to-end test plays the same path, so the two can share their Playwright setup. FF-310 needs the same server work and closes on its own.
+
+#### FF-517 Connect history to the real Gateway
+
+**Sprint 4** · Size **S** · **P2** · Owner: anyone · `frontend` · [issue](https://github.com/SaswatM-62/friendlyfire/issues?q=is%3Aissue+%22FF-517%22+in%3Atitle)
+
+> As a player, I want my real past quizzes on the history page so that I can see how I've done over time.
+
+**What to build**
+
+- Turn the fake backend off and check `GET /api/history` (with paging) and `GET /api/quizzes/{quizId}` against `frontend/src/lib/api-types.ts`.
+- Show the host's name and the seconds per question once [FF-518](#ff-518-contract-fields-the-finished-screens-need) adds them ("Maya's room", "20 seconds each").
+- Update the fake backend's handlers wherever the real responses differ.
+
+**Done when**
+
+- Load more fetches the next page (from FF-510).
+- Opening a quiz shows its final scoreboard (from FF-510).
+- A quiz you just played is at the top of the history page.
+
+**Depends on:** [FF-415 Quiz history on the server](#ff-415-quiz-history-on-the-server), [FF-518 Contract fields the finished screens need](#ff-518-contract-fields-the-finished-screens-need)
+
+**Notes:** Split out of FF-510, whose page was built against the fake backend first.
+
+#### FF-518 Contract fields the finished screens need
+
+**Sprint 3** · Size **M** · **P1** · Owner: anyone · `gateway` `room` `scoring` · [issue](https://github.com/SaswatM-62/friendlyfire/issues?q=is%3Aissue+%22FF-518%22+in%3Atitle)
+
+> As a developer connecting the screens, I want the contracts to carry everything the screens show so that integration doesn't stall on missing fields.
+
+**What to build**
+
+Add these fields (a project manager approves the list first). Today the screens cope without each one, as the last column says.
+
+| Field | Contract | Filled by | Used for | Without it |
+|---|---|---|---|---|
+| `RoomSnapshot.end_reason` (`COMPLETED`, `VOTED_TO_END`, `NOT_ENOUGH_PLAYERS`) | `room_service.proto` | Room, when the quiz finishes | "The quiz ended early" instead of the podium | Always shows the podium |
+| `RoomSnapshot.fastest_answer` (`user_id`, `seconds`) | `room_service.proto` | Room, from the answer times | The podium's "Fastest answer" chip | The chip is hidden |
+| `QuizSummary.host_display_name` and `seconds_per_question` | `scoring_service.proto`, `GET /api/history` | Scoring, from what Room sends when the quiz starts | History: "Maya's room", "20 seconds each" | "Quiz", no seconds |
+
+Also decide, and update FF-417 to match:
+- **A get-ready between questions.** The design shows 3 seconds before every question after the first, using the `STARTING` phase with `round_number` still the question just played. FF-417 has the countdown only before the first question.
+- **The reveal's length.** The design shows 10 seconds; FF-417 says 5. The staged reveal takes about 4 seconds to appear.
+
+Not in this story, because they're already planned or done elsewhere: data status, Riot tag and "no recent matches" (ADR-010, FF-202, FF-307); the `PAUSED` phase, the pause vote and pause time (ADR-026); players' looks ([FF-519](#ff-519-save-your-look-and-use-it-in-rooms)); `serverTime` in the ping reply (the Gateway sends it since the Gateway PR).
+
+**Done when**
+
+- A project manager has approved the fields and the two timing decisions.
+- The protos have the fields (`make proto`, `gen/` committed), the services fill them, and `docs/realtime-messages.md` no longer marks them "Planned".
+- Unit tests cover filling each field.
+
+**Blocks:** [FF-516](#ff-516-connect-the-room-screens-to-the-live-room), [FF-517](#ff-517-connect-history-to-the-real-gateway)
+
+**Notes:** The frontend already reads every field here (`frontend/src/lib/api-types.ts`), so nothing changes there except removing the fallbacks.
+
+#### FF-519 Save your look and use it in rooms
+
+**Backlog** · Size **M** · **P3** · Owner: anyone · `account` `room` `gateway` `frontend` · [issue](https://github.com/SaswatM-62/friendlyfire/issues?q=is%3Aissue+%22FF-519%22+in%3Atitle)
+
+> As a player, I want my favourite character, colour and face to follow me into rooms so that my friends recognise me.
+
+**What to build**
+
+- Store the favourite look (icon, colour, expression) on the account; `GET /api/me` returns it and `PATCH /api/me` changes it.
+- When a player joins, Room hands out looks: favourite icons and colours are first come, first served (matched separately); anyone who can't have theirs gets a random free one (`random: true`); the expression is always kept, because faces can repeat. The snapshot carries each player's `look`.
+- Profile saves the look to the account instead of the browser (remove the `TODO(ff)` in `frontend/src/lib/preferences.ts`); history shows past players with their looks.
+
+**Done when**
+
+- Two players with the same favourite icon: the first to join keeps it, the second gets a random free one, and both keep their faces.
+- A look picked on Profile shows in the next room, on another device too.
+
+**Depends on:** [FF-105 Create users on their first sign-in](#ff-105-create-users-on-their-first-sign-in), [FF-303 Create and join rooms](#ff-303-create-and-join-rooms), [FF-516 Connect the room screens to the live room](#ff-516-connect-the-room-screens-to-the-live-room)
+
+**Notes:** The Profile page's look picker and the in-room faces already exist, saved in the browser only; other players get characters by join order. This is a contract change (the `look` field in `docs/realtime-messages.md` is marked "Proposed"), so it needs a project manager's approval.
 
 [↑ Back to contents](#contents)
 
@@ -2131,10 +2346,12 @@ Stories per sprint in priority order. ✂️ = cut line, 👤 = project manager 
 
 - Amplify app on app.<domain> with the production environment variables.
 - Auth0 callback and allowed origins for the production URLs.
+- Install the Auth0 post-login Action (`infra/auth0/post-login-action.js`) in the production tenant and give the project managers its "admin" role.
 
 **Done when**
 
 - Signing in and playing a quiz works on the live site.
+- Pasting an invite link in Discord shows the preview card (moved from [FF-514](#ff-514-link-previews-and-page-titles)).
 
 **Depends on:** [FF-607 Terraform: servers, deploys and HTTPS](#ff-607-terraform-servers-deploys-and-https)
 
@@ -2239,6 +2456,7 @@ Stories per sprint in priority order. ✂️ = cut line, 👤 = project manager 
 **What to build**
 
 - Admin-only endpoints under /api/admin that call DeleteAccount and SyncPlayer, plus a blocked flag on users.
+- Blocking a player also closes their live WebSocket, as deleting an account does (the Gateway's `SessionCloser.closeUser`).
 
 **Done when**
 
